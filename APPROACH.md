@@ -1,61 +1,63 @@
-# Orbit — assignment approach
+# Orbit — how I approached the assignment
 
 ## Approach
 
-I read the brief as a request to reduce the effort and awkwardness of starting a genuine career conversation. The first useful version should answer three things: who might be relevant, why they match, and what a respectful first note could say. I built Orbit as a compact discovery workspace: a candidate profile, four founder cards, explicit fit reasons, source links, save-for-later, and an editable draft. I kept the sample intentionally small so each entry can be checked. Drafts are for review and copying; the product does not send email.
+I took the brief to mean: help a student figure out which founders might be worth learning from, and make it easier to start a genuine conversation. A useful first version should show why someone is a match and give them a draft they can make their own.
 
-I chose a client-side prototype because the brief values a working approach on a real sample over scale. It runs locally without an account, paid API, server, or secret. The score and copy are deterministic and inspectable rather than an opaque “AI” claim.
+That is what I built in Orbit. You can browse four founder profiles across three startups, see why each one matched, open the source, save profiles, and edit a first-note draft. I kept the sample small so the information would be easier to check. The app never sends email.
+
+I kept it as a simple static site that runs without an account, paid service, or API key. For this small demo, fixed matching rules and a draft template felt easier to inspect and less likely to invent details than adding an AI model.
 
 ## Data sourcing
 
-I chose companies whose public work intersects with applied AI, data, and useful software: Sarvam AI, Qure.ai, and Atlan. I manually curated four founder/company records from official company pages and linked each record to its source. Sarvam’s public page describes its co-founders and India-focused AI work; Qure.ai’s page lists Prashant Warier as founder and CEO; Atlan’s public story explains the company’s data collaboration roots, and its company material identifies Varun Banka as co-founder.
+I picked Sarvam AI, Qure.ai, and Atlan because their work connects to areas I’m interested in: applied AI, machine learning, and data products. I used public company and founder pages, then added four founder profiles: Sarvam’s two co-founders, Qure.ai founder and CEO Prashant Warier, and Atlan co-founder Varun Banka. Each profile links to a source so a user can read more before reaching out.
 
-This is a deliberately narrow, manually reviewed seed list, not a claim to represent the Indian startup ecosystem. In a production workflow I would record source URL, date checked, fields supported by that source, and a review/refresh date. I would prefer company websites, official founder profiles, and permissioned directories. I would not scrape sites against their terms or infer private personal details.
+This is a small starting sample, not a directory of Indian startups. If I kept building it, I’d note when I checked each page and which details it supports, then revisit those records regularly. I’d stick to company sites, founder pages, and directories that allow this use. I wouldn’t scrape sites against their rules or guess at private details.
 
 ## Email-finding method
 
-The prototype does not contain or look up founder email addresses. For a real workflow, I would first check a company’s own public contact/team pages and use an address only when the company or founder has published it for professional contact. If no address is published, I would use a compliant email-finder provider such as Hunter with the founder’s name and company domain, then verify the returned address before presenting it. I would discard invalid, risky, and catch-all results rather than guess patterns or send to them. I would show the source, verification time, and confidence to the user. I would respect provider/site terms and data deletion requests.
+Orbit doesn’t look up or store email addresses. If I added that later, I’d first check whether the company or founder has published a professional contact address. If not, I’d use an email finder that permits this use, then verify any address before showing it. I’d leave out invalid, risky, or catch-all results instead of guessing an address pattern. I’d also show where the result came from and when it was checked.
 
-For a transparent planning estimate, Hunter lists its annual Starter plan at $34/month billed annually and 24,000 credits/year on its pricing page. Its help center says an Email Finder result costs 1 credit and includes verification. Dividing the annual plan cost ($408) by 24,000 credits gives an indicative $17 per 1,000 successful lookups if every credit is used for Email Finder. This is a blended plan-equivalent estimate, not a standalone quote or guaranteed marginal cost; unused credits, plan features, taxes, currency conversion, and unsuccessful searches change the effective cost. A no-paid-vendor pilot could start with public, permissioned business contact addresses, but manual review time is still a cost. The prototype itself spends $0 on lookup or verification.
+For a rough cost example, Hunter’s pricing page lists its annual Starter plan at $34 per month, billed annually, with 24,000 credits per year. Hunter says a found address uses one Email Finder credit and includes verification. At full use, $408 per year divided by 24,000 credits works out to about $17 per 1,000 successful lookups. That’s a plan-based estimate, not a quote for buying exactly 1,000 searches. Unused credits, taxes, currency conversion, and the time spent reviewing results all affect the real cost. Orbit itself spends $0 on email lookup because it doesn’t do any.
 
 ## Matching and personalisation
 
-Each record has structured focus areas and skills. The UI displays a deterministic sample fit score and a human-readable explanation based on the overlap between Rithika’s stated interests/skills and the company’s public product focus. The score is a sorting aid, not a probability of a reply or job. A real version should expose the weighted features, let users adjust priorities, and avoid sensitive traits.
+The matches are based on overlap between the profile’s interests and skills and each company’s public work. The percentage is a fixed demo score, with a short explanation beside it. It helps sort this small list; it doesn’t predict whether a founder will reply or offer a job.
 
-Drafts use a small template with the founder’s first name, company, a factual product detail, and the candidate’s own profile text. The user can edit the draft and subject before copying it. The interface explicitly asks the user to read the source and add a specific observation. It avoids fabricated shared history, exaggerated praise, unsupported claims, and automatic sending.
+The draft uses the founder’s name, the company, a product detail, and the student’s profile text. It’s meant to be a starting point. Before sending anything, the user should read the source, add a real observation, and edit the note until it sounds like them. There’s no automatic sending or made-up claim of a personal connection.
 
 ## Tools and AI used
 
-The implementation is plain HTML, CSS, and JavaScript, with browser local storage and no model inference. I used no external AI model in the product: a language model is unnecessary for this small sample, and deterministic templates make unsupported personalization easier to avoid. Google Fonts is used for typography. No API keys or credentials are present. Research was limited to public company material linked from the product.
+I used OpenAI Codex as a coding assistant while making the app and writing this explanation. The app itself doesn’t call an AI model. Its matching and draft text use straightforward rules and a template, which made the results easier to review for this first version. Google Fonts supplies the typefaces. I didn’t add API keys or credentials.
 
 ## Tech stack and architecture
 
-The prototype is a static client-side app. `index.html` defines the screens and dialogs, `styles.css` provides responsive layouts, and `app.js` holds the small curated dataset and interaction logic. Browser local storage keeps the candidate’s edited interests, saved founders, and draft list on that device. The browser renders match cards and composes the editable note. External source pages open in a separate tab.
+Orbit uses plain HTML, CSS, and JavaScript. `index.html` contains the page and dialogs, `styles.css` handles the layout on different screen sizes, and `app.js` contains the sample records and interactions. The browser’s local storage remembers saved founders and profile edits on that device. There’s no backend, database, or login; the source pages open in a new tab.
 
-For a next version, I would move the dataset and user state to a small API with a relational database, add account consent and deletion, store source/verification metadata, and protect provider credentials on the server. A background job could refresh public company facts under each source’s terms. Sending should remain a separate explicit action with rate limits and a preview.
+If I expanded it, I’d add a small API and database for profile and source records, with clear deletion controls. I’d keep the source and last-checked date beside each detail. Any provider credentials would stay on the server. Email sending would remain a separate step with a preview and an explicit user action.
 
 ## Costs
 
-The local prototype has no hosting or backend bill. It uses a system Python static server for local preview; hosting it as a static site can be done on a free tier, subject to that provider’s current limits. There are no model inference costs because the app uses no model. The primary recurring cost at scale would be human research and data-quality review, followed by any compliant email-finding/verification provider. The estimate above uses Hunter’s published annual Starter price only as a planning benchmark; it should be rechecked before purchasing.
+The prototype has no hosting or model bill. It can be run locally with Python’s built-in static server. A static host may have a free tier, depending on its current limits. If this grew, the main costs would likely be people checking company details and whatever compliant email-finding provider was chosen. The Hunter calculation above is only a planning reference; I’d check current pricing before making a purchase.
 
 ## Limitations and trade-offs
 
-- Four records are not broad coverage; the sample is curated to show the workflow.
-- The profile is prefilled for this demo and is not an onboarding flow.
-- Fit scores are illustrative fixed values, not learned or empirically validated.
-- Email discovery and verification are explained but not connected; no addresses are stored.
-- The draft template is deterministic and may need substantial human editing.
-- State is browser-local and does not sync across devices; there is no login, server, or shared workspace.
-- Company details can change, so source freshness needs a production process.
-- Google Fonts requires internet access; the rest of the interface is static.
+- There are only four profiles, covering three companies.
+- The candidate profile is prefilled for the demo instead of collected through onboarding.
+- Match scores are hand-set examples, not learned or tested against real outcomes.
+- Email lookup and verification are described here but aren’t part of the app.
+- The draft is a template and will need the user’s edits.
+- Saved items and profile edits stay in one browser; there’s no account or sync.
+- Company information can change, so someone would need to refresh the records.
+- Google Fonts needs an internet connection; the rest of the page is static.
 
-I cut automated scraping, broad enrichment, model-generated emails, tracking pixels, sequences, and sending. Those features add cost and privacy risk before validating the core question: do useful explanations and a grounded draft help someone take a better first step?
+I left out bulk scraping, contact enrichment, tracking pixels, email sequences, and sending. They would add more privacy and deliverability risks before I know whether the core idea is helpful: does showing the reason for a match and offering a grounded draft make it easier to start a thoughtful conversation?
 
 ## Beyond the product (brownie points)
 
-I would make this a “conversation quality” tool rather than an email-volume tool. Next I would add a user-controlled role and values filter, a short source-backed company brief, suggested questions for an informational chat, and a private log of follow-ups. I would learn from user feedback such as “relevant / not relevant” and compare ranking quality against a small, human-labelled set before changing weights.
+I’d want Orbit to help people have better conversations, not send more emails. I’d add filters for the kind of role and work a student cares about, a short company summary with links, and a few questions to help prepare for an informational chat. A private follow-up reminder could help users keep track without turning the app into a mass-email tool.
 
-At greater scale, company facts and contacts should be separate records with provenance, timestamps, retention rules, and confidence. An ingestion queue should accept only permitted sources and support correction/deletion. Ranking could combine interpretable structured features with local/open-weight embeddings for semantic interests, while keeping a rule-based fallback and showing reasons. A review queue, rate limits, audit events, and opt-in sending controls would help protect quality and prevent accidental bulk outreach.
+Before changing the ranking, I’d ask users which matches felt useful and compare those responses with a small set reviewed by people. If the list grew, I’d keep source links, dates, and correction or deletion options attached to each record. I’d consider open-weight embeddings for matching interests to company descriptions, but keep a simple fallback and show users why a result appeared.
 
 ## Source links
 
