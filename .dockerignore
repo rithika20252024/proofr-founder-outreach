@@ -1,0 +1,8 @@
+.git
+.github
+.gitignore
+.dockerignore
+node_modules
+dist
+.DS_Store
+npm-debug.log
