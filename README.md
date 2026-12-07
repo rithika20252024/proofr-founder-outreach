@@ -4,13 +4,21 @@ Orbit is a small, research-first outreach prototype for an early-career builder 
 
 ## Run it
 
-No install, account, API key, build step, or backend is needed. From this folder, run:
+You need Node.js 20.19+ and npm. From this folder, install the development tools and start Vite:
 
 ```sh
-python3 -m http.server 4173
+npm install
+npm run dev
 ```
 
-Then open [http://localhost:4173](http://localhost:4173). You can also open `index.html` directly, though clipboard access works best on localhost.
+Open the local URL printed by Vite. To create and preview the static production build, run:
+
+```sh
+npm run build
+npm run preview
+```
+
+The app needs no account, API key, backend, or model service.
 
 ## What works
 
