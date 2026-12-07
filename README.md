@@ -6,7 +6,7 @@ The project is intentionally research-first and local-first. It includes a small
 
 ## Live Demo
 
-No public deployment is available yet. For now, run the app with Vite or Docker Compose using the instructions below.
+[Open Orbit on Vercel](https://proofr-founder-outreach.vercel.app/). This deployment uses the `orbit-local-preview` branch; `main` remains the separate full-stack version.
 
 ## Product Overview
 
