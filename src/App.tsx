@@ -25,13 +25,23 @@ function readStorage<T>(key: string, fallback: T, validate: (value: unknown) => 
   } catch { return fallback; }
 }
 
+function readText(key: string, fallback: string): string {
+  try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
+}
+
+function writeStorage(key: string, value: unknown): void {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Storage can be disabled by the browser. */ }
+}
+
 function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((item) => typeof item === 'string');
 }
 
 function readSaved(): Set<FounderId> {
   const validIds = new Set(founders.map(({ id }) => id));
-  return new Set(readStorage< string[]>('orbit-saved-v1', [], isStringArray).filter((id): id is FounderId => validIds.has(id as FounderId)));
+  const current = readStorage<string[] | null>('orbit-saved-v1', null, isStringArray);
+  const ids = current ?? readStorage<string[]>('orbit-saved', [], isStringArray);
+  return new Set(ids.filter((id): id is FounderId => validIds.has(id as FounderId)));
 }
 
 function isDraftArray(value: unknown): value is Draft[] {
@@ -47,6 +57,15 @@ function isProfile(value: unknown): value is Profile {
     && 'skills' in value && typeof value.skills === 'string';
 }
 
+function readProfile(): Profile {
+  const current = readStorage<Profile | null>('orbit-profile-v1', null, isProfile);
+  if (current) return current;
+  return {
+    interests: readText('orbit-interest', DEFAULT_PROFILE.interests),
+    skills: readText('orbit-skills', DEFAULT_PROFILE.skills),
+  };
+}
+
 function makeDraft(founder: Founder, profile: Profile): Draft {
   const firstName = founder.name.split(' ')[0] ?? founder.name;
   const opening = founder.description.split('.')[0] ?? founder.description;
@@ -59,13 +78,24 @@ function makeDraft(founder: Founder, profile: Profile): Draft {
   };
 }
 
+function readDrafts(): Draft[] {
+  const current = readStorage<Draft[] | null>('orbit-drafts-v1', null, isDraftArray);
+  if (current) return current;
+  const legacyIds = readStorage<string[]>('orbit-drafts', [], isStringArray);
+  const legacyProfile = readProfile();
+  return legacyIds.flatMap((id) => {
+    const founder = founderById.get(id as FounderId);
+    return founder ? [makeDraft(founder, legacyProfile)] : [];
+  });
+}
+
 function App() {
   const [activeView, setActiveView] = useState<View>('discover');
   const [filter, setFilter] = useState<CategoryFilter>('All');
   const [query, setQuery] = useState('');
   const [saved, setSaved] = useState<Set<FounderId>>(readSaved);
-  const [drafts, setDrafts] = useState<Draft[]>(() => readStorage('orbit-drafts-v1', [], isDraftArray));
-  const [profile, setProfile] = useState<Profile>(() => readStorage('orbit-profile-v1', DEFAULT_PROFILE, isProfile));
+  const [drafts, setDrafts] = useState<Draft[]>(readDrafts);
+  const [profile, setProfile] = useState<Profile>(readProfile);
   const [editingProfile, setEditingProfile] = useState(false);
   const [detailFounder, setDetailFounder] = useState<Founder | null>(null);
   const [draftEditor, setDraftEditor] = useState<Draft | null>(null);
@@ -76,9 +106,9 @@ function App() {
   const searchRef = useRef<HTMLInputElement>(null);
   const toastTimeout = useRef<number | undefined>(undefined);
 
-  useEffect(() => { localStorage.setItem('orbit-saved-v1', JSON.stringify([...saved])); }, [saved]);
-  useEffect(() => { localStorage.setItem('orbit-drafts-v1', JSON.stringify(drafts)); }, [drafts]);
-  useEffect(() => { localStorage.setItem('orbit-profile-v1', JSON.stringify(profile)); }, [profile]);
+  useEffect(() => { writeStorage('orbit-saved-v1', [...saved]); }, [saved]);
+  useEffect(() => { writeStorage('orbit-drafts-v1', drafts); }, [drafts]);
+  useEffect(() => { writeStorage('orbit-profile-v1', profile); }, [profile]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' || event.key === '/' && !['INPUT', 'TEXTAREA'].includes((event.target as HTMLElement).tagName)) {
@@ -177,7 +207,7 @@ function App() {
 
       <section className="profile-banner">
         <div className="banner-symbol"><Sparkles size={17} /></div><div className="banner-copy"><strong>Your profile is the starting point</strong><span>Matches are explained using the skills and interests you share.</span></div>
-        <button className="banner-edit" onClick={() => { setProfileForm(profile); setEditingProfile(true); }}>Edit profile <ArrowUpRight size={14} /></button><div className="banner-divider" /><span className="banner-match"><b>89<span>%</span></b><small>profile<br />fit avg.</small></span>
+        <button className="banner-edit" onClick={() => { setProfileForm(profile); setEditingProfile(true); }}>Edit profile <ArrowUpRight size={14} /></button><div className="banner-divider" /><span className="banner-match"><b>{averageScore}<span>%</span></b><small>profile<br />fit avg.</small></span>
       </section>
 
       <section className="directory-section">
