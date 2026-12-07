@@ -6,6 +6,8 @@ I took the brief to mean: help a student figure out which founders might be wort
 
 That is what I built in Orbit. You can browse four founder profiles across three startups, see why each one matched, open the source, save profiles, and edit a first-note draft. I kept the sample small so the information would be easier to check. The app never sends email.
 
+I reviewed Mpped’s public landing page and played its workflow animation; I didn’t create an account. It shows a three-step flow: add a résumé and personal background, review people ranked by relevance and shared connections, then review personalized email drafts. The page also describes keeping track of outreach and coffee chats. I used those broad ideas to shape Orbit’s profile, match explanations, and draft review, but adapted the audience and sample data to Indian startup founders.
+
 I kept it as a simple static site that runs without an account, paid service, or API key. For this small demo, fixed matching rules and a draft template felt easier to inspect and less likely to invent details than adding an AI model.
 
 ## Data sourcing
@@ -55,7 +57,9 @@ I left out bulk scraping, contact enrichment, tracking pixels, email sequences, 
 
 ## Beyond the product (brownie points)
 
-I’d want Orbit to help people have better conversations, not send more emails. I’d add filters for the kind of role and work a student cares about, a short company summary with links, and a few questions to help prepare for an informational chat. A private follow-up reminder could help users keep track without turning the app into a mass-email tool.
+I’d want Orbit to help people have better conversations, not send more emails. Other job-search tools suggest a few useful directions. Simplify highlights warm paths through alumni and mutual connections; InTouch combines job or recruiter context with message drafts and follow-ups; Jobreach ties outreach to a specific opening and says it uses published addresses, with the user reviewing before sending. I’d borrow those product ideas carefully: add a way to note a real shared connection, let users attach a role or hiring post to a founder, and keep drafts and follow-ups in one place. I would not copy their products or automate bulk messages.
+
+I’d also add filters for the kind of role and work a student cares about, a short company summary with links, and a few questions to help prepare for an informational chat. A private follow-up reminder could help users keep track without turning the app into a mass-email tool.
 
 Before changing the ranking, I’d ask users which matches felt useful and compare those responses with a small set reviewed by people. If the list grew, I’d keep source links, dates, and correction or deletion options attached to each record. I’d consider open-weight embeddings for matching interests to company descriptions, but keep a simple fallback and show users why a result appeared.
 
@@ -65,3 +69,7 @@ Before changing the ranking, I’d ask users which matches felt useful and compa
 - Qure.ai, [About us](https://www.qure.ai/about-us)
 - Atlan, [About us](https://atlan.com/about/) and [Varun Banka, co-founder](https://atlan.com/activate/data-mesh/)
 - Hunter, [pricing](https://hunter.io/pricing/) and [Email Finder credit rules](https://help.hunter.io/en/articles/15921145-faqs-about-finding-emails-in-hunter)
+- Mpped, [public product overview](https://mpped.com/)
+- Simplify, [networking for job seekers](https://simplify.jobs/networking)
+- InTouch, [job-search outreach workflow](https://www.intouchcopilot.com/)
+- Jobreach, [how it works](https://jobreach.app/how-it-works)
