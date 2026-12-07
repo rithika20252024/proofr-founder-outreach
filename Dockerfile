@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
-COPY index.html styles.css ./
+COPY index.html styles.css vite.config.ts ./
 COPY src ./src
 COPY tsconfig.json ./
 RUN npm run build

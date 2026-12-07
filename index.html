@@ -1,38 +1,17 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7f4"><meta name="description" content="A thoughtful, research-first founder outreach workspace for early career builders.">
-  <title>Orbit — Founder outreach, with intent</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<div class="shell">
-  <aside class="sidebar">
-    <a class="brand" href="#"><span class="brand-mark">o</span><span>orbit<span class="brand-dot">.</span></span></a>
-    <div class="workspace-label">WORKSPACE</div>
-    <button class="nav-item active"><span class="nav-icon">◉</span> Discover <span class="nav-count">04</span></button>
-    <button class="nav-item" id="savedNav"><span class="nav-icon">◇</span> Saved <span class="nav-count" id="savedCount">00</span></button>
-    <button class="nav-item" id="draftNav"><span class="nav-icon">▤</span> Drafts <span class="nav-count" id="draftCount">00</span></button>
-    <div class="side-rule"></div>
-    <div class="workspace-label">YOUR PROFILE</div>
-    <div class="profile-card"><div class="avatar">RS</div><div><strong>Rithika S</strong><span>Computer Science · VIT</span></div><button class="more">···</button></div>
-    <div class="profile-tags"><span>Python</span><span>Machine learning</span><span>Data</span><span>React</span></div>
-    <div class="side-bottom"><div class="privacy-mark">◈</div><p><strong>Built for thoughtful outreach</strong><br>Research first. Your voice always.</p><span class="version">DEMO · 0.1</span></div>
-  </aside>
-  <main class="main">
-    <header class="topbar"><div class="crumb">Workspace <span>/</span> Discover</div><div class="top-right"><span class="demo-pill"><i></i> SAMPLE DATA</span><button class="icon-button" aria-label="Help">?</button><div class="avatar small">RS</div></div></header>
-    <section class="intro"><div><div class="eyebrow">MONDAY, DECEMBER 7 <span class="eyebrow-line"></span> YOUR NEXT CONVERSATION</div><h1>Find your <em>people.</em></h1><p class="subtitle">A few thoughtful conversations can change the shape of your career.<br>Start with founders building things you care about.</p></div><div class="intro-art"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-core">✳</div><span class="orbit-label label-a">curiosity</span><span class="orbit-label label-b">common ground</span></div></section>
-    <section class="profile-strip"><div class="profile-strip-icon">✳</div><div class="strip-copy"><b>Your profile is the starting point</b><span>Matches are based on the skills and interests you shared.</span></div><button id="editProfile" class="text-button">Edit profile <span>↗</span></button><div class="strip-divider"></div><div class="match-stat"><strong>04</strong><span>curated founders</span></div></section>
-    <section class="controls"><div class="section-title"><div><div class="eyebrow muted">A SMALL, RESEARCHED STARTING LIST</div><h2>People to learn from <span class="results-count">04</span></h2></div><button class="filter-button" id="filterBtn">☷ <span>Best fit</span><span class="chevron">⌄</span></button></div>
-      <div class="filter-row"><div class="searchbox"><span>⌕</span><input id="searchInput" placeholder="Search founders, companies, or skills" aria-label="Search founders, companies, or skills"><kbd>⌘ K</kbd></div><div class="chips"><button class="chip selected" data-filter="all">All matches <span>04</span></button><button class="chip" data-filter="AI">AI &amp; ML</button><button class="chip" data-filter="Data">Data</button><button class="chip" data-filter="Health">Health tech</button></div></div>
-    </section>
-    <section class="people-grid" id="peopleGrid" aria-live="polite"></section>
-    <footer><span>Thoughtful outreach starts with genuine curiosity.</span><span>Data is for demo use · No emails are sent</span></footer>
-  </main>
-</div>
-<div class="toast" id="toast"></div>
-<dialog id="profileDialog"><form method="dialog" class="modal"><button class="modal-close" aria-label="Close">×</button><div class="eyebrow muted">YOUR STARTING POINT</div><h2>A little about you</h2><p>We use this profile to explain each match. It stays in this browser.</p><label>What are you curious about?<textarea id="interestInput" rows="3">Applied AI, useful machine learning, and data products built for real people.</textarea></label><label>Skills you want to bring<textarea id="skillsInput" rows="2">Python, machine learning, data analysis, React</textarea></label><div class="modal-actions"><button class="button secondary" value="cancel">Cancel</button><button class="button primary" id="saveProfile" value="save">Save profile</button></div></form></dialog>
-<dialog id="detailDialog"><div class="modal detail-modal" id="detailContent"></div></dialog>
-<dialog id="draftDialog"><div class="modal draft-modal" id="draftContent"></div></dialog>
-<script type="module" src="/src/main.ts"></script>
-</body></html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f6" />
+    <meta name="description" content="Orbit is a thoughtful, research-first founder discovery and outreach workspace." />
+    <title>Orbit — Founder outreach, with intent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

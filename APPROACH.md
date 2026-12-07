@@ -4,7 +4,7 @@
 
 I took the brief to mean: help a student figure out which founders might be worth learning from, and make it easier to start a genuine conversation. A useful first version should show why someone is a match and give them a draft they can make their own.
 
-That is what I built in Orbit. You can browse four founder profiles across three startups, see why each one matched, open the source, save profiles, and edit a first-note draft. I kept the sample small so the information would be easier to check. The app never sends email.
+That is what I built in Orbit. You can browse four founder profiles across three startups, see why each one matched, open the source, save profiles, and edit a first-note draft. I kept the sample small so the information would be easier to check. The app never sends email. The React interface uses restrained transitions to connect discovery, saved profiles, and draft notes without making the workspace feel busy.
 
 I reviewed Mpped’s public landing page and played its workflow animation; I didn’t create an account. It shows a three-step flow: add a résumé and personal background, review people ranked by relevance and shared connections, then review personalized email drafts. The page also describes keeping track of outreach and coffee chats. I used those broad ideas to shape Orbit’s profile, match explanations, and draft review, but adapted the audience and sample data to Indian startup founders.
 
@@ -34,7 +34,7 @@ I used OpenAI Codex as a coding assistant while making the app and writing this 
 
 ## Tech stack and architecture
 
-Orbit uses HTML and CSS for the page and **TypeScript** for its interactive logic. `index.html` contains the page and dialogs, `styles.css` handles the layout on different screen sizes, and `src/main.ts` contains typed founder records, matching, and interactions. Vite serves the app during development and builds a static version for deployment. The browser’s local storage remembers saved founders and profile edits on that device. There’s no backend, database, or login; the source pages open in a new tab.
+Orbit uses **React**, **TypeScript**, **Motion**, and Lucide icons for its interactive workspace. `src/App.tsx` manages discovery, saved profiles, drafts, and profile preferences; reusable interface elements live in `src/components/`; and `src/data/founders.ts` holds the typed sample records. `styles.css` contains the responsive design system. Vite serves the app during development and builds a static version for deployment. Versioned browser local storage remembers saved founders, editable drafts, and profile edits on that device. There’s no backend, database, or login; the source pages open in a new tab. For these current demo features, a backend would add maintenance without improving the user flow. A future shared account or larger, regularly updated founder directory would justify a server API and database.
 
 For container delivery, a multi-stage Dockerfile builds the Vite app and serves the static output with unprivileged NGINX. Docker Compose provides a local run setup and health check. A GitHub Actions workflow builds pull requests and publishes the image to GitHub Container Registry when changes reach `main` or a version tag is pushed.
 

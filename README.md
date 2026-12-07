@@ -1,13 +1,14 @@
-# Orbit — founder outreach for early-career builders
+# Orbit — founder discovery & thoughtful outreach
 
-Orbit helps a student explore a small, sourced list of Indian startup founders, understand why each might be relevant, and prepare a thoughtful first note. It is a frontend prototype: it does not look up addresses or send email.
+Orbit is a polished, responsive React concept for exploring a small, sourced list of Indian startup founders, understanding why their work might connect with your interests, and preparing a thoughtful first note. It does not look up addresses or send email.
 
 ## What it includes
 
 - Four founder profiles across three Indian startups, with links to their public sources.
-- Search, filters, sample fit scores, and plain-language match reasons.
-- A profile editor, saved list, and editable outreach drafts.
-- Local browser storage for saved profiles and preferences.
+- A responsive React workspace with Motion transitions and Lucide icons.
+- Search, category filters, sample fit scores, and plain-language match reasons.
+- A profile editor, saved list, founder details, and editable outreach drafts.
+- Versioned browser-local storage for saved profiles, drafts, and preferences.
 - A TypeScript and Vite build, Docker image, Docker Compose setup, and GitHub Actions image publishing workflow.
 
 ## Run locally
@@ -52,20 +53,23 @@ For a managed container host, use that image (or build from this repository), ex
 
 ## Tech and architecture
 
-- **UI:** HTML, CSS, TypeScript
+- **UI:** React, TypeScript, Motion, Lucide icons, responsive CSS
 - **Build:** Vite and TypeScript
 - **State:** browser local storage
 - **Container:** multi-stage Docker build, unprivileged NGINX, Docker Compose
 - **CI:** GitHub Actions publishes tagged images to GHCR
 
-There is no backend, database, model service, email provider, login, or API key. Matching uses transparent demo scores and fixed rules. Drafts must be reviewed by the user; nothing is sent.
+There is no backend, database, model service, email provider, login, or API key. For the current four-profile demo, browser storage is enough for saved profiles and drafts. Matching uses transparent demo scores and fixed rules. Drafts must be reviewed by the user; nothing is sent.
 
 ## Project files
 
 ```text
-index.html                  Page structure
-styles.css                  Responsive styling
-src/main.ts                 Typed interaction logic and sample data
+index.html                  Document shell and metadata
+styles.css                  Responsive design system
+src/main.tsx                React entry point
+src/App.tsx                 Workspace views and local-first interactions
+src/components/              Navigation, founder cards, and overlays
+src/data/founders.ts        Typed sample profile records
 APPROACH.md                 Assignment methodology
 Dockerfile                  Production container build
 compose.yaml                Local container run configuration
