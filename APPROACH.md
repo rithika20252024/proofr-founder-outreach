@@ -36,6 +36,8 @@ I used OpenAI Codex as a coding assistant while making the app and writing this 
 
 Orbit uses HTML and CSS for the page and **TypeScript** for its interactive logic. `index.html` contains the page and dialogs, `styles.css` handles the layout on different screen sizes, and `src/main.ts` contains typed founder records, matching, and interactions. Vite serves the app during development and builds a static version for deployment. The browser’s local storage remembers saved founders and profile edits on that device. There’s no backend, database, or login; the source pages open in a new tab.
 
+For container delivery, a multi-stage Dockerfile builds the Vite app and serves the static output with unprivileged NGINX. Docker Compose provides a local run setup and health check. A GitHub Actions workflow builds pull requests and publishes the image to GitHub Container Registry when changes reach `main` or a version tag is pushed.
+
 If I expanded it, I’d add a small API and database for profile and source records, with clear deletion controls. I’d keep the source and last-checked date beside each detail. Any provider credentials would stay on the server. Email sending would remain a separate step with a preview and an explicit user action.
 
 ## Costs

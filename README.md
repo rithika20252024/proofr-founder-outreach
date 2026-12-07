@@ -1,36 +1,76 @@
-# Orbit — thoughtful founder outreach
+# Orbit — founder outreach for early-career builders
 
-Orbit is a small, research-first outreach prototype for an early-career builder exploring Indian startups. It turns a candidate profile and a short, sourced founder list into explainable matches and editable first-contact drafts.
+Orbit helps a student explore a small, sourced list of Indian startup founders, understand why each might be relevant, and prepare a thoughtful first note. It is a frontend prototype: it does not look up addresses or send email.
 
-## Run it
+## What it includes
 
-You need Node.js 20.19+ and npm. From this folder, install the development tools and start Vite:
+- Four founder profiles across three Indian startups, with links to their public sources.
+- Search, filters, sample fit scores, and plain-language match reasons.
+- A profile editor, saved list, and editable outreach drafts.
+- Local browser storage for saved profiles and preferences.
+- A TypeScript and Vite build, Docker image, Docker Compose setup, and GitHub Actions image publishing workflow.
+
+## Run locally
+
+You need Node.js 20.19+ and npm.
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. To create and preview the static production build, run:
+Open the local URL printed by Vite. To create and preview a production build:
 
 ```sh
 npm run build
 npm run preview
 ```
 
-The app needs no account, API key, backend, or model service.
+## Run in a container
 
-## What works
+Docker Compose builds the production image and serves it locally at `http://localhost:4173`:
 
-- Search and filter a curated four-person sample.
-- See a fit score and plain-language reasons for each match.
-- Open a research trail to the company source.
-- Save founders and tailor the interest profile; both persist in browser local storage.
-- Generate and edit a personalized draft, then copy it to the clipboard.
-- No email addresses are stored and no email can be sent.
+```sh
+docker compose up --build -d
+docker compose down
+```
 
-## Data and safety
+To build and run the image directly:
 
-Company and founder descriptions link to primary public sources in the UI. The list is a hand-curated demo, not a live company database. Profile notes, saved people, and draft counts stay in local storage on the current browser. The app has no analytics, tracking, or network calls beyond loading Google Fonts and opening source links. Do not treat a fit score as a hiring signal.
+```sh
+docker build -t orbit-founder-outreach:local .
+docker run --rm -p 8080:8080 orbit-founder-outreach:local
+```
 
-See [APPROACH.md](./APPROACH.md) for the assignment write-up and methodology.
+The container listens on port `8080`; its health endpoint is `/healthz`. The final image uses an unprivileged NGINX server and contains only the built static site. GitHub Actions builds the image on pull requests and publishes it to GitHub Container Registry on pushes to `main` and version tags. After the first successful publish, the image is at:
+
+```text
+ghcr.io/rithika20252024/proofr-founder-outreach:main
+```
+
+For a managed container host, use that image (or build from this repository), expose container port `8080`, and set the health check path to `/healthz`.
+
+## Tech and architecture
+
+- **UI:** HTML, CSS, TypeScript
+- **Build:** Vite and TypeScript
+- **State:** browser local storage
+- **Container:** multi-stage Docker build, unprivileged NGINX, Docker Compose
+- **CI:** GitHub Actions publishes tagged images to GHCR
+
+There is no backend, database, model service, email provider, login, or API key. Matching uses transparent demo scores and fixed rules. Drafts must be reviewed by the user; nothing is sent.
+
+## Project files
+
+```text
+index.html                  Page structure
+styles.css                  Responsive styling
+src/main.ts                 Typed interaction logic and sample data
+APPROACH.md                 Assignment methodology
+Dockerfile                  Production container build
+compose.yaml                Local container run configuration
+nginx.conf                  Static-site serving and health endpoint
+.github/workflows/container.yml  Container build and publish workflow
+```
+
+See [APPROACH.md](./APPROACH.md) for data sourcing, matching choices, email-finding costs, limitations, and future plans.
